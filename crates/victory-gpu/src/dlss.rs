@@ -251,13 +251,13 @@ mod tests {
         // value itself was minted with `uuid.uuid4()` for this fork.
         let id = PROJECT_ID.as_bytes();
         assert_eq!(id.len(), 36);
-        assert_eq!(&id[8], b"-");
-        assert_eq!(&id[13], b"-");
-        assert_eq!(&id[18], b"-");
-        assert_eq!(&id[23], b"-");
-        assert_eq!(&id[14], b"4");
+        assert_eq!(id[8], b'-');
+        assert_eq!(id[13], b'-');
+        assert_eq!(id[18], b'-');
+        assert_eq!(id[23], b'-');
+        assert_eq!(id[14], b'4');
         // Variant nibble at index 19: 8/9/a/b for a v4 UUID.
-        assert!(matches!(id[19], b"8" | b"9" | b"a" | b"b"));
+        assert!(matches!(id[19], b'8' | b'9' | b'a' | b'b'));
         // Not VIctory-NVIDIA's UUID (impersonating its project identity).
         assert_ne!(PROJECT_ID, "6f0d7b2e-3a41-4c1e-9b57-2d8e4f1a9c30");
     }

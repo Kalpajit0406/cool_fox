@@ -518,7 +518,8 @@ mod tests {
     /// before this fix.
     #[test]
     fn every_shader_switch_is_in_the_live_key() {
-        let fixed = String::from_utf8_lossy(&build_fixed());
+        let fixed_bytes = build_fixed();
+        let fixed = String::from_utf8_lossy(&fixed_bytes);
         for name in env!("VICTORY_SHADER_SWITCHES").split(',').filter(|n| !n.is_empty()) {
             let needle = format!("{name}=");
             assert!(

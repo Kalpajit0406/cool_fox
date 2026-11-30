@@ -16,6 +16,8 @@ No Rust toolchain or Visual Studio required for standard runs:
 2. Copy `victory.example.toml` to `victory.toml` and set `game_dir` to your title folder (or set `VICTORY_GAME_DIR`).
 3. Run the launcher for your GPU:
    - **4 GB VRAM / Low-end GPUs:** `.\Play-VIctory-4GB.cmd` *(Series S profile, reduced card buffers)*
+   - **Series S Max Optimization:** `.\Play-VIctory-SeriesS-MaxOpt.cmd` *(Series S profile, -SkipRayWork, aggressive VRAM conservation)*
+   - **6 GB VRAM (RTX 3050 6GB):** `.\Play-VIctory-6GB.cmd` *(Series X profile, 6 GB VRAM budget)*
    - **NVIDIA + AMD (8 GB+ VRAM):** `.\Play-VIctory.cmd`
    - **AMD (16 GB+ VRAM):** `.\Play-VIctory-AMD.cmd`
    - **NVIDIA 16 GB (RTX 5070 Ti):** `.\Play-VIctory-RTX5070Ti.cmd`
@@ -140,7 +142,8 @@ For 4 GB VRAM GPUs or low-memory systems:
 | `Play-VIctory.cmd` | NVIDIA + AMD, 8 GB+ | 6, 7 on; 1, 5 opt-in | Safe default for all GPUs |
 | `Play-VIctory-AMD.cmd` | AMD 16 GB+ | 1, 5, 6, 7 all on | Maximum performance; all ports from top community forks |
 | `Play-VIctory-4GB.cmd` | 4 GB VRAM | 6, 7 on; 1, 5 off | Series S profile, reduced card buffers |
-| `Play-VIctory-6GB.cmd` | 6 GB VRAM | 6, 7 on; 1, 5 off | Series S profile, reduced card buffers |
+| `Play-VIctory-6GB.cmd` | 6 GB VRAM | 6, 7 on; 1, 5 off | Series X profile, 6 GB VRAM budget |
+| `Play-VIctory-SeriesS-MaxOpt.cmd` | Series S / 4-6 GB VRAM | 6, 7, RT on | Max optimization: -SkipRayWork, aggressive VRAM conservation, 1080p 60 FPS pacing |
 | `Play-VIctory-RTX5070Ti.cmd` | NVIDIA 16 GB (RTX 5070 Ti) | 6, 7 on; 1, 5 opt-in | Series X, native 4K output, 2 GB card buffers, async texture streaming |
 | `scripts\play.ps1` | Diagnostics | 6, 7 on; `-Safe` disables | Full logging; `-RayTracing` for RT |
 
